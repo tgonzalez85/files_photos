@@ -263,6 +263,8 @@
 
 - Render wide recorded environment write responses with indexed field membership while preserving field order, blanks and clock spelling. [#20074](https://github.com/morluto/rea/pull/20074). Thanks @ShuaixinHuang01.
 
+- Avoid inferring environment list references when the same type and ID identify entities in more than one collection. [#20245](https://github.com/morluto/rea/issues/20245).
+
 - Keep counters independent when replaying captured creates whose field names contain slashes or collection paths. [#20032](https://github.com/morluto/rea/pull/20032). Thanks @ShuaixinHuang01.
 
 - Speed up historical-source comparisons when many bundle modules share the same source, while preserving their Evidence. [#19840](https://github.com/morluto/rea/pull/19840). Thanks @ShuaixinHuang.
@@ -418,6 +420,8 @@
 
 - Keep unfinished peer cleanup visible when another doctor check fails. [#19852](https://github.com/morluto/rea/pull/19852). Thanks @ShuaixinHuang.
 
+- Reuse JSON object keys that are already in canonical order when hashing large analysis results.
+
 - Release oversized backing buffers while waiting for the rest of a worker's NDJSON line. [#19424](https://github.com/morluto/rea/pull/19424). Thanks @ShuaixinHuang01.
 
 - Preserve unread NDJSON bytes when iteration stops early or a malformed frame ends decoding. [#19597](https://github.com/morluto/rea/pull/19597). Thanks @ShuaixinHuang01.
@@ -526,6 +530,8 @@
 
 - Clarify that ESP-IDF NVS entry limits apply to inline rows and that summaries and retained Evidence cover the full decode. [#15327](https://github.com/morluto/rea/issues/15327).
 
+- Use less memory for leaf paths in artifact inventory and extraction.
+
 - Preserve literal percent escapes in ISO 9660 and Joliet filenames during inventory and extraction. [#19325](https://github.com/morluto/rea/pull/19325). Thanks @pedrocormann.
 
 - Refuse Linux process capture before loading its native PTY when the Node.js runtime does not report a glibc build and runtime. Doctor and capture share the same host requirement. [#7046](https://github.com/morluto/rea/pull/7046). Thanks @innotelinc.
@@ -603,6 +609,8 @@
 - Resolve Apple dylib dependencies through symlink targets with many path segments. [#19827](https://github.com/morluto/rea/pull/19827). Thanks @ShuaixinHuang01.
 
 - Reject invalid file ranges before slicing a cached prefix, using the same validation as direct reads. [#19431](https://github.com/morluto/rea/pull/19431). Thanks @ShuaixinHuang.
+
+- Reuse authenticated content digests when binding replay from a saved analysis snapshot.
 
 - Report external Objective-C protocol-list bindings with their affected slots and preserve independently decoded local entries.
 
